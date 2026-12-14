@@ -9,3 +9,9 @@ add_executable(ASCIIRPG main.cpp
         Entity.h
         LinkedList.h
 )
+
+if(MINGW)
+    target_link_options(ASCIIRPG PRIVATE -static-libgcc -static-libstdc++)
+endif()
+
+configure_file(art.txt art.txt COPYONLY)
