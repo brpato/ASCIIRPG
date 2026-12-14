@@ -3,4 +3,6 @@ project(ASCIIRPG)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(ASCIIRPG main.cpp)
+add_executable(ASCIIRPG main.cpp
+        Art.cpp
+        Art.h)
