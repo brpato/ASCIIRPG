@@ -17,41 +17,54 @@ void displayBattleStats(Entity* p, Entity* e, string pAct, string eAct){
          << "---------------------------\n";
 }
 
+void pTurn(Entity* p, Entity* e, string& pAct, const string& eAct, int& healCharges){
+    const vector<string> actions = {"attack", "defend", "heal"};
+    displayBattleStats(p, e, pAct, eAct);
+    cout << "Action: " << flush;
+    string act;
+    cin >> act;
+    auto it = std::find(actions.begin(), actions.end(), act);
+    while(it == actions.end()){
+        cout << "\033[1A\r\033[JInvalid. Try again: ";
+        cin >> act;
+        it = std::find(actions.begin(), actions.end(), act);
+    }
+    cout << "\033[8A\r\033[J";
+
+    if(act == "attack") pAct = p->attack(*e);
+
+    displayBattleStats(p, e, pAct, eAct);
+    cout << flush;
+}
+
+void eTurn(Entity* p, Entity* e, string& eAct){
+    this_thread::sleep_for(chrono::milliseconds(500));
+    eAct = e->attack(*p);
+    cout << "\033[7A\r\033[J";
+}
+
 void startBattle(LinkedList& battleOrder){
+    int healCharges = 3;
+
     Entity* player = battleOrder.getHead()->entity;
     Entity* enemy = battleOrder.getHead()->next->entity;
     Node* current = battleOrder.getHead();
     string playerAct = "waiting...", enemyAct = "waiting...";
     spawnEnemy(enemy->name);
     while(player->hp > 0 && enemy->hp > 0){
-        if(current->entity == player){
-            displayBattleStats(player, enemy, playerAct, enemyAct);
-            cout << "Action: " << flush;
-            string act;
-            cin >> act;
-            cout << "\033[8A\r\033[J";
-            if(act == "attack") playerAct = current->entity->attack(*(current->next->entity));
-            displayBattleStats(player, enemy, playerAct, enemyAct);
-            cout << flush;
-        }
-        else{
-            this_thread::sleep_for(chrono::milliseconds(500));
-            enemyAct = current->entity->attack(*(current->next->entity));
-            cout << "\033[7A\r\033[J";
-        }
-        if(current->next->entity->hp <= 0){
-            cout << current->entity->name << " won!";
-            break;
-        }
+        if(current->entity == player) pTurn(player, enemy, playerAct, enemyAct, healCharges);
+        else eTurn(player, enemy, enemyAct);
         current = current->next;
     }
+    if(player->hp > 0) cout << "You WON!";
+    else cout << "You lost :(";
 }
 
 int main(){
     cout << "Press Enter to start...";
     cin.get();
-    Entity player = {"br", 1000, 10};
-    Entity enemy = {"meimei", 31, 10};
+    Entity player = {"br", 100, 10};
+    Entity enemy = {"meimei", 20, 10};
 
     LinkedList battleOrder;
     battleOrder.insertEnd(&player);
