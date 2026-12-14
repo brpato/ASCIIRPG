@@ -24,14 +24,21 @@ void pTurn(Entity* p, Entity* e, string& pAct, const string& eAct, int& healChar
     string act;
     cin >> act;
     auto it = std::find(actions.begin(), actions.end(), act);
-    while(it == actions.end()){
-        cout << "\033[1A\r\033[JInvalid. Try again: ";
+    while(it == actions.end() || (act == "heal" && healCharges <= 0)){
+        cout << "\033[1A\r\033[JInvalid";
+        if(act == "heal") cout << ", out of heals";
+        cout << ". Try again: ";
         cin >> act;
         it = std::find(actions.begin(), actions.end(), act);
     }
     cout << "\033[8A\r\033[J";
 
     if(act == "attack") pAct = p->attack(*e);
+
+    else if(act == "heal" && healCharges > 0){
+        pAct = p->heal();
+        healCharges--;
+    }
 
     displayBattleStats(p, e, pAct, eAct);
     cout << flush;
@@ -61,9 +68,9 @@ void startBattle(LinkedList& battleOrder){
 }
 
 int main(){
-    cout << "Press Enter to start...";
+    cout << "Please maximize your terminal and avoid scrolling\n\nPress Enter to start...";
     cin.get();
-    cout << "\033[1A\r\033[J";
+    cout << "\033[3A\r\033[J";
     Entity player = {"br", 100, 10};
     Entity enemy = {"meimei", 20, 10};
 
