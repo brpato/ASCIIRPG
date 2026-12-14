@@ -9,9 +9,9 @@ struct Entity{
     int hp;
     int atk;
 
-    void attack(Entity& target){
+    std::string attack(Entity& target){
         target.hp -= atk;
-        std::cout << target.name << " took " << atk << " dmg!\n";
+        return target.name + " took " + std::to_string(atk) + " dmg!";
     }
 };
 
