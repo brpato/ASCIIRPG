@@ -5,4 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(ASCIIRPG main.cpp
         Art.cpp
-        Art.h)
+        Art.h
+        Entity.h
+        LinkedList.h
+)
