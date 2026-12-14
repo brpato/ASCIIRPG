@@ -52,7 +52,7 @@ void pTurn(Entity* p, Entity* e, string& pAct, const string& eAct, int& healChar
 }
 
 void eTurn(Entity* p, Entity* e, string& eAct){
-    this_thread::sleep_for(chrono::milliseconds(500));
+    this_thread::sleep_for(chrono::milliseconds(1000));
     eAct = e->attack(*p);
     cout << "\033[7A\r\033[J";
 }

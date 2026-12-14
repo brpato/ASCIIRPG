@@ -28,7 +28,7 @@ void selectionSort(vector<pair<int, char>>& art, int width){
             if(i % 25 == 0){
                 cout << "\033[" << height << "A\r";
                 printArt(art, width);
-                this_thread::sleep_for(chrono::milliseconds(0));
+                this_thread::sleep_for(chrono::milliseconds(25));
             }
         }
     }
