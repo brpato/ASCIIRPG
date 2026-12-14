@@ -18,9 +18,14 @@ void displayBattleStats(Entity* p, Entity* e, string pAct, string eAct){
 }
 
 void pTurn(Entity* p, Entity* e, string& pAct, const string& eAct, int& healCharges){
-    const vector<string> actions = {"attack", "defend", "heal"};
+    vector<string> actions = {"attack", "defend"};
+    if(healCharges > 0) actions.push_back("heal");
     displayBattleStats(p, e, pAct, eAct);
-    cout << "Action: " << flush;
+    for(const auto & a : actions){
+        cout << "[" << a << "]";
+        if(a != actions.back()) cout << " | ";
+    }
+    cout << "\nAction: " << flush;
     string act;
     cin >> act;
     auto it = std::find(actions.begin(), actions.end(), act);
@@ -31,7 +36,7 @@ void pTurn(Entity* p, Entity* e, string& pAct, const string& eAct, int& healChar
         cin >> act;
         it = std::find(actions.begin(), actions.end(), act);
     }
-    cout << "\033[8A\r\033[J";
+    cout << "\033[9A\r\033[J";
 
     if(act == "attack") pAct = p->attack(*e);
 
