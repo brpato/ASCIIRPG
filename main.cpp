@@ -22,7 +22,9 @@ void pTurn(Entity* p, Entity* e, string& pAct, const string& eAct, int& healChar
     if(healCharges > 0) actions.push_back("heal");
     displayBattleStats(p, e, pAct, eAct);
     for(const auto & a : actions){
-        cout << "[" << a << "]";
+        cout << "[" << a;
+        if(a == "heal") cout << ": " << healCharges << " left";
+        cout << "]";
         if(a != actions.back()) cout << " | ";
     }
     cout << "\nAction: " << flush;
@@ -73,10 +75,12 @@ void startBattle(LinkedList& battleOrder){
 }
 
 int main(){
-    cout << "Please maximize your terminal and avoid scrolling\n\nPress Enter to start...";
+    cout << "Please maximize your terminal and avoid scrolling\n\nEnter name: ";
+    string name;
+    cin >> name;
     cin.get();
     cout << "\033[3A\r\033[J";
-    Entity player = {"br", 100, 10};
+    Entity player = {name, 100, 10};
     Entity enemy = {"meimei", 20, 10};
 
     LinkedList battleOrder;
