@@ -11,6 +11,7 @@ struct Entity{
 
     std::string attack(Entity& target){
         target.hp -= atk;
+        if(target.hp <= 0) target.hp = 0;
         return target.name + " took " + std::to_string(atk) + " dmg!";
     }
 };
