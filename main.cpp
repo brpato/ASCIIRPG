@@ -9,8 +9,8 @@ using namespace std;
 
 void displayBattleStats(Entity* p, Entity* e, string pAct, string eAct){
     cout << "---------------------------\n"
-         << p->name << ": " << p->hp << "HP\n"
-         << e->name << ": " << e->hp << "HP\n"
+         << p->name << ": " << p->hp << "HP | ATK: " << p->atk << "\n"
+         << e->name << ": " << e->hp << "HP | ATK: " << e->atk << "\n"
          << "---------------------------\n"
          << pAct << '\n'
          << eAct << '\n'
