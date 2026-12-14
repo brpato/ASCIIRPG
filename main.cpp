@@ -63,6 +63,7 @@ void startBattle(LinkedList& battleOrder){
 int main(){
     cout << "Press Enter to start...";
     cin.get();
+    cout << "\033[1A\r\033[J";
     Entity player = {"br", 100, 10};
     Entity enemy = {"meimei", 20, 10};
 
