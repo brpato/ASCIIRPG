@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <iostream>
 #include <thread>
 #include <vector>
@@ -12,7 +13,7 @@
 using namespace std;
 
 void clearScreen(){
-    cout << "\033[2J\033[H";
+    system("clear");
 }
 
 bool enemiesRemain(const vector<Entity*>& enemies){
@@ -65,7 +66,10 @@ void playerTurn(
     const vector<string>& enemyActs,
     int& healCharges
 ){
-    vector<string> actions = {"attack", "defend"};
+    vector<string> actions = {
+        "attack",
+        "defend"
+    };
 
     if(healCharges > 0){
         actions.push_back("heal");
@@ -100,9 +104,11 @@ void playerTurn(
             action
         ) == actions.end()){
             cout << "Invalid action. Try again.\n";
+
             this_thread::sleep_for(
                 chrono::milliseconds(700)
             );
+
             continue;
         }
 
@@ -189,8 +195,6 @@ bool fight(
         enemy->defending = false;
     }
 
-    // The queue controls the encounter order.
-    // The linked list controls the turn order.
     LinkedList battleOrder;
 
     battleOrder.insertEnd(&player);
@@ -205,7 +209,6 @@ bool fight(
     );
 
     string playerAct = "waiting...";
-
     Node* current = battleOrder.getHead();
 
     while(
@@ -229,6 +232,7 @@ bool fight(
                         enemies[i],
                         enemyActs[i]
                     );
+
                     break;
                 }
             }
@@ -340,18 +344,18 @@ int main(){
         vector<Entity*> encounter =
             encounterQueue.front();
 
-        clearScreen();
-
         if(encounter.size() == 1){
-            cout << "Oh no, I think I heard a rustling?... "
-                 << encounter.front()->name
-                 << "!\n";
-
             spawnEnemy(
                 encounter.front()->name
             );
+
+            cout << "\nOh no...here...comes... "
+                 << encounter.front()->name
+                 << "!\n";
         }
         else{
+            clearScreen();
+
             cout << "DOM HAS ARRIVED WITH "
                  << "DARWIN AND GUMBALL!\n"
                  << "You must defeat all three "
