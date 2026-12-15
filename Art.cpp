@@ -17,7 +17,6 @@ void printArt(const vector<pair<int, char>>& art, int width){
 }
 
 void selectionSort(vector<pair<int, char>>& art, int width){
-    int height = static_cast<int>(art.size()) / width;
     for(int i = 0; i < static_cast<int>(art.size()) - 1; i++){
         int smalli = i;
         for(int j = i + 1; j < static_cast<int>(art.size()); j++){
@@ -25,14 +24,14 @@ void selectionSort(vector<pair<int, char>>& art, int width){
         }
         if(smalli != i){
             swap(art[i], art[smalli]);
-            if(i % 25 == 0){
-                cout << "\033[" << height << "A\r";
+            if(i % 100 == 0){ //increase for faster
+                cout << "\033[H";
                 printArt(art, width);
                 this_thread::sleep_for(chrono::milliseconds(25));
             }
         }
     }
-    cout << "\033[" << height << "A\r";
+    cout << "\033[H";
     printArt(art, width);
 }
 
