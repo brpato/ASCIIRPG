@@ -12,7 +12,6 @@
 using namespace std;
 
 void clearScreen(){
-    // Keeps Terminal scrollback instead of clearing the screen.
 }
 
 void waitForEnter(){
@@ -259,7 +258,7 @@ void transitionTo(
 ){
     cout << defeated
          << " has been defeated!\n\n\n\n"
-         << "Oh no, I think I heard rustling?...\n\n\n"
+         << "Oh no, I think I heard a rustling?...\n\n\n"
          << flush;
 
     this_thread::sleep_for(
@@ -277,7 +276,7 @@ void transitionTo(
 
 int main(){
     cout << "Maximize terminal for a better experience!!\n"
-         << "Enter name: ";
+         << "Enter name: \n";
 
     string name;
     cin >> name;
@@ -353,7 +352,7 @@ int main(){
             waitForEnter();
         }
         else{
-            cout << "DOM HAS ARRIVED WITH "
+            cout << "and not alone? DOM ARRIVES WITH "
                  << "DARWIN AND GUMBALL!\n"
                  << "You must defeat all three "
                  << "to win.\n\n";
@@ -394,7 +393,7 @@ int main(){
             }
             else{
                 next =
-                    "the final boss battle";
+                    "Here it is, the final boss";
             }
 
             transitionTo(
