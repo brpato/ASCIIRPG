@@ -258,7 +258,7 @@ void transitionTo(
 ){
     cout << defeated
          << " has been defeated!\n\n\n\n"
-         << "Oh no, I think I heard a rustling?...\n\n\n"
+         << "Oh no, I think I heard rustling?...\n\n\n"
          << flush;
 
     this_thread::sleep_for(
@@ -276,7 +276,7 @@ void transitionTo(
 
 int main(){
     cout << "Maximize terminal for a better experience!!\n"
-         << "Enter name:";
+         << "Enter name: ";
 
     string name;
     cin >> name;
@@ -340,7 +340,7 @@ int main(){
             encounterQueue.front();
 
         if(encounter.size() == 1){
-            cout << "\nThe next opponent is "
+            cout << "The next opponent is "
                  << encounter.front()->name
                  << "!\n";
 
@@ -352,7 +352,7 @@ int main(){
             waitForEnter();
         }
         else{
-            cout << "and not alone? DOM ARRIVES WITH "
+            cout << "DOM HAS ARRIVED WITH "
                  << "DARWIN AND GUMBALL!\n"
                  << "You must defeat all three "
                  << "to win.\n\n";
@@ -393,7 +393,7 @@ int main(){
             }
             else{
                 next =
-                    "Here it is, the final boss";
+                    "the final boss battle";
             }
 
             transitionTo(
