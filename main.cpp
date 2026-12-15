@@ -17,40 +17,54 @@ void clearScreen(){
 
 bool enemiesRemain(const vector<Entity*>& enemies){
     for(Entity* enemy : enemies){
-        if(enemy->hp > 0) return true;
+        if(enemy->hp > 0){
+            return true;
+        }
     }
+
     return false;
 }
 
-void displayBattleStats(Entity* player,
-                        const vector<Entity*>& enemies,
-                        const string& playerAct,
-                        const vector<string>& enemyActs){
+void displayBattleStats(
+    Entity* player,
+    const vector<Entity*>& enemies,
+    const string& playerAct,
+    const vector<string>& enemyActs
+){
     cout << "---------------------------\n"
-         << player->name << ": " << player->hp << "HP | ATK: " << player->atk << "\n";
+         << player->name << ": "
+         << player->hp << "HP | ATK: "
+         << player->atk << "\n";
 
     for(size_t i = 0; i < enemies.size(); i++){
-        cout << enemies[i]->name << ": " << enemies[i]->hp
-             << "HP | ATK: " << enemies[i]->atk;
-        if(enemies[i]->hp <= 0) cout << " [DEFEATED]";
+        cout << enemies[i]->name << ": "
+             << enemies[i]->hp << "HP | ATK: "
+             << enemies[i]->atk;
+
+        if(enemies[i]->hp <= 0){
+            cout << " [DEFEATED]";
+        }
+
         cout << "\n";
     }
 
     cout << "---------------------------\n"
-         << playerAct << '\n';
+         << playerAct << "\n";
 
     for(const string& action : enemyActs){
-        cout << action << '\n';
+        cout << action << "\n";
     }
 
     cout << "---------------------------\n";
 }
 
-void playerTurn(Entity* player,
-                const vector<Entity*>& enemies,
-                string& playerAct,
-                const vector<string>& enemyActs,
-                int& healCharges){
+void playerTurn(
+    Entity* player,
+    const vector<Entity*>& enemies,
+    string& playerAct,
+    const vector<string>& enemyActs,
+    int& healCharges
+){
     vector<string> actions = {"attack", "defend"};
 
     if(healCharges > 0){
@@ -59,12 +73,20 @@ void playerTurn(Entity* player,
 
     while(true){
         clearScreen();
-        displayBattleStats(player, enemies, playerAct, enemyActs);
+
+        displayBattleStats(
+            player,
+            enemies,
+            playerAct,
+            enemyActs
+        );
 
         cout << "Actions: [attack] [defend]";
 
         if(healCharges > 0){
-            cout << " [heal: " << healCharges << " left]";
+            cout << " [heal: "
+                 << healCharges
+                 << " left]";
         }
 
         cout << "\nAction: " << flush;
@@ -72,9 +94,15 @@ void playerTurn(Entity* player,
         string action;
         cin >> action;
 
-        if(find(actions.begin(), actions.end(), action) == actions.end()){
+        if(find(
+            actions.begin(),
+            actions.end(),
+            action
+        ) == actions.end()){
             cout << "Invalid action. Try again.\n";
-            this_thread::sleep_for(chrono::milliseconds(700));
+            this_thread::sleep_for(
+                chrono::milliseconds(700)
+            );
             continue;
         }
 
@@ -83,7 +111,9 @@ void playerTurn(Entity* player,
 
             for(size_t i = 0; i < enemies.size(); i++){
                 if(enemies[i]->hp > 0){
-                    livingTargets.push_back(static_cast<int>(i));
+                    livingTargets.push_back(
+                        static_cast<int>(i)
+                    );
                 }
             }
 
@@ -93,17 +123,22 @@ void playerTurn(Entity* player,
                 cout << "\nChoose a target:\n";
 
                 for(int index : livingTargets){
-                    cout << index + 1 << ". "
-                         << enemies[index]->name << '\n';
+                    cout << index + 1
+                         << ". "
+                         << enemies[index]->name
+                         << "\n";
                 }
 
                 cout << "Target number: " << flush;
 
-                while(!(cin >> target) ||
-                      target < 1 ||
-                      target > static_cast<int>(enemies.size()) ||
-                      enemies[target - 1]->hp <= 0){
-
+                while(
+                    !(cin >> target) ||
+                    target < 1 ||
+                    target > static_cast<int>(
+                        enemies.size()
+                    ) ||
+                    enemies[target - 1]->hp <= 0
+                ){
                     cin.clear();
                     cin.ignore(10000, '\n');
 
@@ -114,12 +149,13 @@ void playerTurn(Entity* player,
                 target--;
             }
 
-            playerAct = player->attack(*enemies[target]);
+            playerAct =
+                player->attack(*enemies[target]);
         }
         else if(action == "defend"){
             playerAct = player->defend();
         }
-        else{
+        else if(action == "heal"){
             playerAct = player->heal();
             healCharges--;
         }
@@ -128,16 +164,22 @@ void playerTurn(Entity* player,
     }
 }
 
-void enemyTurn(Entity* player,
-               Entity* enemy,
-               string& enemyAct){
-    this_thread::sleep_for(chrono::milliseconds(700));
+void enemyTurn(
+    Entity* player,
+    Entity* enemy,
+    string& enemyAct
+){
+    this_thread::sleep_for(
+        chrono::milliseconds(700)
+    );
+
     enemyAct = enemy->attack(*player);
 }
 
-bool fight(Entity& player,
-           const vector<Entity*>& enemies){
-
+bool fight(
+    Entity& player,
+    const vector<Entity*>& enemies
+){
     int healCharges = 3;
 
     player.hp = player.maxHP;
@@ -147,8 +189,8 @@ bool fight(Entity& player,
         enemy->defending = false;
     }
 
-    // The queue controls which encounter comes next.
-    // The linked list controls turn order inside the encounter.
+    // The queue controls the encounter order.
+    // The linked list controls the turn order.
     LinkedList battleOrder;
 
     battleOrder.insertEnd(&player);
@@ -157,12 +199,19 @@ bool fight(Entity& player,
         battleOrder.insertEnd(enemy);
     }
 
-    vector<string> enemyActs(enemies.size(), "waiting...");
+    vector<string> enemyActs(
+        enemies.size(),
+        "waiting..."
+    );
+
     string playerAct = "waiting...";
 
     Node* current = battleOrder.getHead();
 
-    while(player.hp > 0 && enemiesRemain(enemies)){
+    while(
+        player.hp > 0 &&
+        enemiesRemain(enemies)
+    ){
         if(current->entity == &player){
             playerTurn(
                 &player,
@@ -200,9 +249,10 @@ bool fight(Entity& player,
     return player.hp > 0;
 }
 
-void transitionTo(const string& defeated,
-                  const string& next){
-
+void transitionTo(
+    const string& defeated,
+    const string& next
+){
     clearScreen();
 
     cout << defeated
@@ -226,21 +276,53 @@ void transitionTo(const string& defeated,
 }
 
 int main(){
-    cout << "Maximize terminal for a better experience!!\n\n"
+    cout << "Maximize terminal for a better experience!!\n\n "
          << "Enter name: ";
 
     string name;
     cin >> name;
 
-    Entity player = {name, 100, 10};
+    Entity player = {
+        name,
+        100,
+        10
+    };
 
-    Entity meimei = {"meimei", 90, 10};
-    Entity monkey = {"monkey", 90, 10};
-    Entity rabid = {"rabid", 90, 10};
+    Entity meimei = {
+        "meimei",
+        90,
+        10
+    };
 
-    Entity dom = {"dom", 90, 10};
-    Entity darwin = {"darwin", 90, 10};
-    Entity gumball = {"gumball", 90, 10};
+    Entity monkey = {
+        "monkey",
+        90,
+        10
+    };
+
+    Entity rabid = {
+        "rabid",
+        90,
+        10
+    };
+
+    Entity dom = {
+        "dom",
+        90,
+        10
+    };
+
+    Entity darwin = {
+        "darwin",
+        90,
+        10
+    };
+
+    Entity gumball = {
+        "gumball",
+        90,
+        10
+    };
 
     EnemyQueue encounterQueue;
 
@@ -261,7 +343,7 @@ int main(){
         clearScreen();
 
         if(encounter.size() == 1){
-            cout << "The next opponent is "
+            cout << "Oh no, I think I heard a rustling?... "
                  << encounter.front()->name
                  << "!\n";
 
@@ -270,10 +352,14 @@ int main(){
             );
         }
         else{
-            cout << "DOM HAS ARRIVED WITH DARWIN AND GUMBALL!\n"
-                 << "You must defeat all three to win.\n\n";
+            cout << "DOM HAS ARRIVED WITH "
+                 << "DARWIN AND GUMBALL!\n"
+                 << "You must defeat all three "
+                 << "to win.\n\n";
 
+            spawnEnemy("gumball");
             spawnEnemy("dom");
+            spawnEnemy("darwin");
 
             cout << "Dom, Darwin, and Gumball "
                  << "are ready to fight!\n";
@@ -302,10 +388,16 @@ int main(){
             vector<Entity*> nextEncounter =
                 encounterQueue.front();
 
-            string next =
-                nextEncounter.size() == 1
-                ? nextEncounter.front()->name
-                : "the final boss battle";
+            string next;
+
+            if(nextEncounter.size() == 1){
+                next =
+                    nextEncounter.front()->name;
+            }
+            else{
+                next =
+                    "the final boss battle";
+            }
 
             transitionTo(
                 defeated,
