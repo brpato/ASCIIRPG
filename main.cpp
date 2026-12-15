@@ -357,9 +357,7 @@ int main(){
                  << "You must defeat all three "
                  << "to win.\n\n";
 
-            spawnEnemy("gumball");
             spawnEnemy("dom");
-            spawnEnemy("darwin");
 
             cout << "Dom, Darwin, and Gumball "
                  << "are ready to fight!\n";
