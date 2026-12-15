@@ -276,7 +276,7 @@ void transitionTo(
 }
 
 int main(){
-    cout << "\n\nMaximize terminal for a better experience!!\n\n"
+    cout << "Maximize terminal for a better experience!!\n"
          << "Enter name: ";
 
     string name;
