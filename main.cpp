@@ -16,7 +16,7 @@ void clearScreen(){
 }
 
 void waitForEnter(){
-    cout << "\n\nPress Enter to continue..." << flush;
+    cout << "\n\nPress Enter to continue...\n" << flush;
     cin.ignore(10000, '\n');
     cin.get();
 }
@@ -258,8 +258,8 @@ void transitionTo(
     const string& next
 ){
     cout << defeated
-         << " has been defeated!\n\n"
-         << "Here comes the next opponent...\n"
+         << " has been defeated!\n\n\n\n"
+         << "Oh no, I think I heard rustling?...\n\n\n"
          << flush;
 
     this_thread::sleep_for(
@@ -409,7 +409,7 @@ int main(){
         }
     }
 
-    cout << "\nPress Enter to exit...";
+    cout << "\nPress Enter to exit...\n";
 
     cin.ignore(10000, '\n');
     cin.get();
