@@ -340,7 +340,7 @@ int main(){
             encounterQueue.front();
 
         if(encounter.size() == 1){
-            cout << "The next opponent is "
+            cout << "\nThe next opponent is "
                  << encounter.front()->name
                  << "!\n";
 
