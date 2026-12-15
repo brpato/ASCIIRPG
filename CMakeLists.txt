@@ -8,6 +8,7 @@ add_executable(ASCIIRPG main.cpp
         Art.h
         Entity.h
         LinkedList.h
+        Queue.h
 )
 
 if(MINGW)
