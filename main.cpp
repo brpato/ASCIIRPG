@@ -41,7 +41,7 @@ void pTurn(Entity* p, Entity* e, string& pAct, const string& eAct, int& healChar
     cout << "\033[9A\r\033[J";
 
     if(act == "attack") pAct = p->attack(*e);
-
+    else if(act == "defend") pAct = p->defend();
     else if(act == "heal" && healCharges > 0){
         pAct = p->heal();
         healCharges--;
@@ -81,7 +81,7 @@ int main(){
     cin.get();
     cout << "\033[3A\r\033[J";
     Entity player = {name, 100, 10};
-    Entity enemy = {"meimei", 20, 10};
+    Entity enemy = {"meimei", 90, 10};
 
     LinkedList battleOrder;
     battleOrder.insertEnd(&player);
