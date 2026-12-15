@@ -25,13 +25,13 @@ void selectionSort(vector<pair<int, char>>& art, int width){
         if(smalli != i){
             swap(art[i], art[smalli]);
             if(i % 100 == 0){ //increase for faster
-                cout << "\033[H";
+                cout << "\033[2J\033[H";
                 printArt(art, width);
                 this_thread::sleep_for(chrono::milliseconds(25));
             }
         }
     }
-    cout << "\033[H";
+    cout << "\033[2J\033[H";
     printArt(art, width);
 }
 
