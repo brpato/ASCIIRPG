@@ -1,6 +1,5 @@
 #include <algorithm>
 #include <chrono>
-#include <cstdlib>
 #include <iostream>
 #include <thread>
 #include <vector>
@@ -13,14 +12,18 @@
 using namespace std;
 
 void clearScreen(){
-    system("clear");
+    // Keeps Terminal scrollback instead of clearing the screen.
+}
+
+void waitForEnter(){
+    cout << "\n\nPress Enter to continue..." << flush;
+    cin.ignore(10000, '\n');
+    cin.get();
 }
 
 bool enemiesRemain(const vector<Entity*>& enemies){
     for(Entity* enemy : enemies){
-        if(enemy->hp > 0){
-            return true;
-        }
+        if(enemy->hp > 0) return true;
     }
 
     return false;
@@ -39,7 +42,8 @@ void displayBattleStats(
 
     for(size_t i = 0; i < enemies.size(); i++){
         cout << enemies[i]->name << ": "
-             << enemies[i]->hp << "HP | ATK: "
+             << enemies[i]->hp
+             << "HP | ATK: "
              << enemies[i]->atk;
 
         if(enemies[i]->hp <= 0){
@@ -76,8 +80,6 @@ void playerTurn(
     }
 
     while(true){
-        clearScreen();
-
         displayBattleStats(
             player,
             enemies,
@@ -161,7 +163,7 @@ void playerTurn(
         else if(action == "defend"){
             playerAct = player->defend();
         }
-        else if(action == "heal"){
+        else{
             playerAct = player->heal();
             healCharges--;
         }
@@ -241,8 +243,6 @@ bool fight(
         current = current->next;
     }
 
-    clearScreen();
-
     displayBattleStats(
         &player,
         enemies,
@@ -257,8 +257,6 @@ void transitionTo(
     const string& defeated,
     const string& next
 ){
-    clearScreen();
-
     cout << defeated
          << " has been defeated!\n\n"
          << "Here comes the next opponent...\n"
@@ -267,8 +265,6 @@ void transitionTo(
     this_thread::sleep_for(
         chrono::milliseconds(1200)
     );
-
-    clearScreen();
 
     cout << next
          << " enters the battle!\n"
@@ -280,7 +276,7 @@ void transitionTo(
 }
 
 int main(){
-    cout << "Maximize terminal for a better experience!!\n\n "
+    cout << "Maximize terminal for a better experience!!"
          << "Enter name: ";
 
     string name;
@@ -345,17 +341,18 @@ int main(){
             encounterQueue.front();
 
         if(encounter.size() == 1){
+            cout << "The next opponent is "
+                 << encounter.front()->name
+                 << "!\n";
+
             spawnEnemy(
                 encounter.front()->name
             );
 
-            cout << "\nOh no...here...comes... "
-                 << encounter.front()->name
-                 << "!\n";
+            cout << "\n\n";
+            waitForEnter();
         }
         else{
-            clearScreen();
-
             cout << "DOM HAS ARRIVED WITH "
                  << "DARWIN AND GUMBALL!\n"
                  << "You must defeat all three "
@@ -363,12 +360,11 @@ int main(){
 
             spawnEnemy("dom");
 
-            cout << "Dom, Darwin, and Gumball "
+            cout << "\n\n"
+                 << "Dom, Darwin, and Gumball "
                  << "are ready to fight!\n";
 
-            this_thread::sleep_for(
-                chrono::milliseconds(1200)
-            );
+            waitForEnter();
         }
 
         if(!fight(player, encounter)){
@@ -407,8 +403,9 @@ int main(){
             );
         }
         else{
-            cout << "You defeated Dom, Darwin, "
-                 << "and Gumball! YOU WON!\n";
+            cout << "You defeated Dom, "
+                 << "Darwin, and Gumball! "
+                 << "YOU WON!\n";
         }
     }
 
