@@ -1,11 +1,2 @@
 to do: 
-- implement hash table for enemy stat lookup upon generation
-- come up with enemy stats
-- come up with boss and minion stats
-- implement queue for a run's enemy order (4 enemies + 1 boss)
-- add defeat and final boss win condition
-- add defend move to all entities
-- add enemy move behavior
-- add limited heal spell for player
-- add linked list node swapping upon enemy defeat
-- a lot more
+- more
