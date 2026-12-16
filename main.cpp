@@ -17,38 +17,38 @@ using namespace std;
 
 using EnemyAttackGraphs = unordered_map<string, AttackGraph>;
 
-struct EnemyCombatState {
+struct EnemyCombatState{
     bool chargePending = false;
-    AttackMove chargedAttack{"", 0, false};
+    AttackMove chargedAttack{"",0,false};
 };
 
 EnemyAttackGraphs createEnemyAttackGraphs(){
     EnemyAttackGraphs graphs;
 
     // Chances are percentages and must total 100 for each enemy.
-    graphs["meimei"].addAttack({"Scratch", 9}, 60);
-    graphs["meimei"].addAttack({"Pounce", 14, true}, 30);
-    graphs["meimei"].addAttack({"Hiss!!", 7}, 10);
+    graphs["meimei"].addAttack({"Scratch",9}, 60);
+    graphs["meimei"].addAttack({"Pounce",14,true}, 30);
+    graphs["meimei"].addAttack({"Hiss!!",7}, 10);
 
-    graphs["monkey"].addAttack({"Thinks of clever attack", 8}, 50);
-    graphs["monkey"].addAttack({"BANANA RAMPAGE", 12}, 35);
-    graphs["monkey"].addAttack({"Wacks you with tail", 16, true}, 15);
+    graphs["monkey"].addAttack({"Thinks of clever attack",8}, 50);
+    graphs["monkey"].addAttack({"BANANA RAMPAGE",12}, 35);
+    graphs["monkey"].addAttack({"Wacks you with tail",16,true}, 15);
 
-    graphs["rabid"].addAttack({"Bites", 11}, 55);
-    graphs["rabid"].addAttack({"Scratch", 15, true}, 30);
-    graphs["rabid"].addAttack({"GOES RABID!!", 8}, 15);
+    graphs["rabid"].addAttack({"Bites",11}, 55);
+    graphs["rabid"].addAttack({"Scratch",15,true}, 30);
+    graphs["rabid"].addAttack({"GOES RABID!!",8}, 15);
 
-    graphs["dom"].addAttack({"Throws PEZ", 14}, 50);
-    graphs["dom"].addAttack({"Assings final project last min...", 20, true}, 30);
-    graphs["dom"].addAttack({"POWER OF DATA STRUCTURES", 10}, 20);
+    graphs["dom"].addAttack({"Throws PEZ",14}, 50);
+    graphs["dom"].addAttack({"Assings final project last min...",20,true}, 30);
+    graphs["dom"].addAttack({"POWER OF DATA STRUCTURES",10}, 20);
 
-    graphs["darwin"].addAttack({"Panic slap", 10}, 50);
-    graphs["darwin"].addAttack({"Trash-Talk duel", 13}, 35);
-    graphs["darwin"].addAttack({"The towel whip", 17, true}, 15);
+    graphs["darwin"].addAttack({"Panic slap",10}, 50);
+    graphs["darwin"].addAttack({"Trash-Talk duel",13}, 35);
+    graphs["darwin"].addAttack({"The towel whip",17,true}, 15);
 
-    graphs["gumball"].addAttack({"Cute combo attack", 10}, 50);
-    graphs["gumball"].addAttack({"Dodgeball", 14}, 35);
-    graphs["gumball"].addAttack({"Slapstick KO", 18, true}, 15);
+    graphs["gumball"].addAttack({"Cute combo attack",10}, 50);
+    graphs["gumball"].addAttack({"Dodgeball",14}, 35);
+    graphs["gumball"].addAttack({"Slapstick KO",18,true}, 15);
 
     return graphs;
 }
@@ -57,13 +57,14 @@ void clearScreen(){
 }
 
 void waitForEnter(){
-    cout << "\n\nPress Enter to continue...\n" << flush;
+    cout << "Press Enter to continue..." << flush;
     cin.ignore(10000, '\n');
     cin.get();
+    cout << "\033[1A\r\033[J";
 }
 
 bool enemiesRemain(const vector<Entity *> &enemies){
-    for(Entity *enemy: enemies){
+    for(Entity* enemy: enemies){
         if(enemy->hp > 0) return true;
     }
 
@@ -71,11 +72,12 @@ bool enemiesRemain(const vector<Entity *> &enemies){
 }
 
 void displayBattleStats(
-    Entity *player,
+    Entity* player,
     const vector<Entity *> &enemies,
     const string &playerAct,
     const vector<string> &enemyActs
 ){
+
     cout << "---------------------------\n"
             << player->name << ": "
             << player->hp << "HP | ATK: "
@@ -105,7 +107,7 @@ void displayBattleStats(
 }
 
 void playerTurn(
-    Entity *player,
+    Entity* player,
     const vector<Entity *> &enemies,
     string &playerAct,
     const vector<string> &enemyActs,
@@ -121,6 +123,7 @@ void playerTurn(
     }
 
     while(true){
+        cout << "\033[u\033[J";
         displayBattleStats(
             player,
             enemies,
@@ -207,6 +210,9 @@ void playerTurn(
             healCharges--;
         }
 
+        cout << "\033[u\033[J";
+        displayBattleStats(player, enemies, playerAct, enemyActs);
+        cout << flush;
         return;
     }
 }
@@ -214,9 +220,9 @@ void playerTurn(
 void enemyTurn(
     Entity* player,
     Entity* enemy,
-    string& enemyAct,
-    const AttackGraph& attackGraph,
-    EnemyCombatState& combatState
+    string &enemyAct,
+    const AttackGraph &attackGraph,
+    EnemyCombatState &combatState
 ){
     this_thread::sleep_for(
         chrono::milliseconds(700)
@@ -228,15 +234,14 @@ void enemyTurn(
         // A charged attack is guaranteed to execute on this next turn.
         move = combatState.chargedAttack;
         combatState.chargePending = false;
-    }
-    else{
+    } else{
         move = attackGraph.chooseAttack();
 
         if(move.requiresCharge){
             combatState.chargePending = true;
             combatState.chargedAttack = move;
             enemyAct = enemy->name + " is charging "
-                + move.name + "!";
+                       + move.name + "!";
             return;
         }
     }
@@ -249,21 +254,21 @@ void enemyTurn(
 
     player->hp = max(0, player->hp - damage);
     enemyAct = enemy->name + " used " + move.name
-        + " and dealt " + to_string(damage)
-        + " dmg to " + player->name + "!";
+               + " and dealt " + to_string(damage)
+               + " dmg to " + player->name + "!";
 }
 
 bool fight(
-    Entity& player,
-    const vector<Entity*>& enemies,
-    const EnemyAttackGraphs& attackGraphs
+    Entity &player,
+    const vector<Entity *> &enemies,
+    const EnemyAttackGraphs &attackGraphs
 ){
     int healCharges = 3;
 
     player.hp = player.maxHP;
     player.defending = false;
 
-    for(Entity *enemy: enemies){
+    for(Entity* enemy: enemies){
         enemy->defending = false;
     }
 
@@ -271,7 +276,7 @@ bool fight(
 
     battleOrder.insertEnd(&player);
 
-    for(Entity *enemy: enemies){
+    for(Entity* enemy: enemies){
         battleOrder.insertEnd(enemy);
     }
 
@@ -282,7 +287,9 @@ bool fight(
     vector<EnemyCombatState> enemyCombatStates(enemies.size());
 
     string playerAct = "waiting...";
-    Node *current = battleOrder.getHead();
+    Node* current = battleOrder.getHead();
+
+    cout << "\033[s";
 
     while(
         player.hp > 0 &&
@@ -315,6 +322,7 @@ bool fight(
         current = current->next;
     }
 
+    cout << "\033[u\033[J";
     displayBattleStats(
         &player,
         enemies,
@@ -349,10 +357,11 @@ void transitionTo(
 
 int main(){
     cout << "Maximize terminal for a better experience!!\n"
-                                                                           << "Enter name: ";
+            << "Enter name: ";
 
     string name;
     cin >> name;
+    cout << "\033[2J\033[3J\033[1;1H";
 
     Entity player = {
         name,
@@ -379,7 +388,7 @@ int main(){
     };
 
     const EnemyAttackGraphs enemyAttackGraphs =
-        createEnemyAttackGraphs();
+            createEnemyAttackGraphs();
 
     EnemyQueue encounterQueue;
     vector<string> pool;
@@ -387,7 +396,7 @@ int main(){
     shuffle(pool.begin(), pool.end(), mt19937(random_device{}()));
     vector<Entity> selected;
     for(int i = 0; i < 3; i++) selected.push_back(enemies.at(pool[i]));
-    for(auto& entry : selected) encounterQueue.push({&entry});
+    for(auto &entry: selected) encounterQueue.push({&entry});
 
     encounterQueue.push({
         &dom,
@@ -404,11 +413,13 @@ int main(){
                     << encounter.front()->name
                     << "!\n";
 
+            cout << flush;
+            this_thread::sleep_for(chrono::milliseconds(1500));
             spawnEnemy(
                 encounter.front()->name
             );
 
-            cout << "\n\n";
+            cout << "\n";
             waitForEnter();
         } else{
             cout << "DOM HAS ARRIVED WITH "
