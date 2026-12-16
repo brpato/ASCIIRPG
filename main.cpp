@@ -2,14 +2,54 @@
 #include <chrono>
 #include <iostream>
 #include <thread>
+#include <unordered_map>
 #include <vector>
 
+#include "AttackGraph.h"
 #include "Art.h"
 #include "Entity.h"
 #include "LinkedList.h"
 #include "Queue.h"
 
 using namespace std;
+
+using EnemyAttackGraphs = unordered_map<string, AttackGraph>;
+
+struct EnemyCombatState {
+    bool chargePending = false;
+    AttackMove chargedAttack{"", 0, false};
+};
+
+EnemyAttackGraphs createEnemyAttackGraphs(){
+    EnemyAttackGraphs graphs;
+
+    // Chances are percentages and must total 100 for each enemy.
+    graphs["meimei"].addAttack({"Scratch", 9}, 60);
+    graphs["meimei"].addAttack({"Pounce", 14, true}, 30);
+    graphs["meimei"].addAttack({"Hiss!!", 7}, 10);
+
+    graphs["monkey"].addAttack({"Thinks of clever attack", 8}, 50);
+    graphs["monkey"].addAttack({"BANANA RAMPAGE", 12}, 35);
+    graphs["monkey"].addAttack({"Wacks you with tail", 16, true}, 15);
+
+    graphs["rabid"].addAttack({"Bites", 11}, 55);
+    graphs["rabid"].addAttack({"Scratch", 15, true}, 30);
+    graphs["rabid"].addAttack({"GOES RABID!!", 8}, 15);
+
+    graphs["dom"].addAttack({"Throws PEZ", 14}, 50);
+    graphs["dom"].addAttack({"Assings final project last min...", 20, true}, 30);
+    graphs["dom"].addAttack({"POWER OF DATA STRUCTURES", 10}, 20);
+
+    graphs["darwin"].addAttack({"Panic slap", 10}, 50);
+    graphs["darwin"].addAttack({"Trash-Talk duel", 13}, 35);
+    graphs["darwin"].addAttack({"The towel whip", 17, true}, 15);
+
+    graphs["gumball"].addAttack({"Cute combo attack", 10}, 50);
+    graphs["gumball"].addAttack({"Dodgeball", 14}, 35);
+    graphs["gumball"].addAttack({"Slapstick KO", 18, true}, 15);
+
+    return graphs;
+}
 
 void clearScreen(){
 }
@@ -174,18 +214,49 @@ void playerTurn(
 void enemyTurn(
     Entity* player,
     Entity* enemy,
-    string& enemyAct
+    string& enemyAct,
+    const AttackGraph& attackGraph,
+    EnemyCombatState& combatState
 ){
     this_thread::sleep_for(
         chrono::milliseconds(700)
     );
 
-    enemyAct = enemy->attack(*player);
+    AttackMove move;
+
+    if(combatState.chargePending){
+        // A charged attack is guaranteed to execute on this next turn.
+        move = combatState.chargedAttack;
+        combatState.chargePending = false;
+    }
+    else{
+        move = attackGraph.chooseAttack();
+
+        if(move.requiresCharge){
+            combatState.chargePending = true;
+            combatState.chargedAttack = move;
+            enemyAct = enemy->name + " is charging "
+                + move.name + "!";
+            return;
+        }
+    }
+
+    int damage = move.damage;
+
+    if(player->defending){
+        damage /= 2;
+    }
+
+    player->hp = max(0, player->hp - damage);
+    enemyAct = enemy->name + " used " + move.name
+        + " and dealt " + to_string(damage)
+        + " dmg to " + player->name + "!";
 }
 
 bool fight(
     Entity& player,
-    const vector<Entity*>& enemies
+    const vector<Entity*>& enemies,
+    const EnemyAttackGraphs& attackGraphs
 ){
     int healCharges = 3;
 
@@ -208,6 +279,7 @@ bool fight(
         enemies.size(),
         "waiting..."
     );
+    vector<EnemyCombatState> enemyCombatStates(enemies.size());
 
     string playerAct = "waiting...";
     Node* current = battleOrder.getHead();
@@ -231,7 +303,9 @@ bool fight(
                     enemyTurn(
                         &player,
                         enemies[i],
-                        enemyActs[i]
+                        enemyActs[i],
+                        attackGraphs.at(enemies[i]->name),
+                        enemyCombatStates[i]
                     );
 
                     break;
@@ -323,6 +397,9 @@ int main(){
         10
     };
 
+    const EnemyAttackGraphs enemyAttackGraphs =
+        createEnemyAttackGraphs();
+
     EnemyQueue encounterQueue;
 
     encounterQueue.push({&meimei});
@@ -366,7 +443,7 @@ int main(){
             waitForEnter();
         }
 
-        if(!fight(player, encounter)){
+        if(!fight(player, encounter, enemyAttackGraphs)){
             cout << "You lost :(\n";
             cout << "\nPress Enter to exit...";
 
