@@ -26,13 +26,13 @@ void selectionSort(vector<pair<int, char>>& art, int width){
         if(smalli != i){
             swap(art[i], art[smalli]);
             if(i % 100 == 0){ //make the number bigger for faster unscramble
-                cout << "\033[" << height << "A\r";
+                cout << "\033[1;1H" << flush;
                 printArt(art, width);
                 //this_thread::sleep_for(chrono::milliseconds(25));
             }
         }
     }
-    cout << "\033[" << height << "A\r";
+    cout << "\033[1;1H" << flush;
     printArt(art, width);
 }
 
