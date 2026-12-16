@@ -67,7 +67,7 @@ void spawnEnemy(string enemy){
     readArt(enemy, art, width);
     if(art.empty() || width == 0) return;
     shuffle(art.begin(), art.end(), mt19937(random_device{}()));
-    cout << "\033[1;1H" << flush;
+    cout << "\033[2J\033[3J\033[1;1H";
     printArt(art, width);
     selectionSort(art, width);
 }
