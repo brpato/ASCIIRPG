@@ -261,9 +261,11 @@ void enemyTurn(
 bool fight(
     Entity &player,
     const vector<Entity *> &enemies,
-    const EnemyAttackGraphs &attackGraphs
+    const EnemyAttackGraphs &attackGraphs,
+    int& totalScore
 ){
     int healCharges = 3;
+    int turns = 0;
 
     player.hp = player.maxHP;
     player.defending = false;
@@ -303,6 +305,7 @@ bool fight(
                 enemyActs,
                 healCharges
             );
+            turns++;
         } else if(current->entity->hp > 0){
             for(size_t i = 0; i < enemies.size(); i++){
                 if(enemies[i] == current->entity){
@@ -329,7 +332,7 @@ bool fight(
         playerAct,
         enemyActs
     );
-
+    totalScore += 200 - (turns * 2) - (player.maxHP - player.hp);
     return player.hp > 0;
 }
 
@@ -356,6 +359,7 @@ void transitionTo(
 }
 
 int main(){
+    int totalScore = 0;
     cout << "Maximize terminal for a better experience!!\n"
             << "Enter name: ";
 
@@ -436,7 +440,7 @@ int main(){
             waitForEnter();
         }
 
-        if(!fight(player, encounter, enemyAttackGraphs)){
+        if(!fight(player, encounter, enemyAttackGraphs, totalScore)){
             cout << "You lost :(\n";
             cout << "\nPress Enter to exit...";
 
@@ -475,6 +479,8 @@ int main(){
                     << "YOU WON!\n";
         }
     }
+
+    cout << totalScore;
 
     cout << "\nPress Enter to exit...\n";
 
