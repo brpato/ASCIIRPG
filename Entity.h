@@ -14,7 +14,6 @@ struct Entity{
 
     std::string attack(Entity& target){
         int dmg = atk;
-        if(target.defending) dmg = atk / 2;
         target.hp -= dmg;
         if(target.hp <= 0) target.hp = 0;
         return name + " dealt " + std::to_string(dmg) + " dmg to " + target.name + "!";
