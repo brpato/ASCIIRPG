@@ -11,6 +11,7 @@ Features Include:
 - Multiple data structures implemented in C++
 
 How to run?
+
 If using CMake from the project directory, configure and build the project:
 cmake -S . -B build
 cmake --build build
