@@ -449,7 +449,7 @@ int main(){
             cin.ignore(10000, '\n');
             cin.get();
 
-            return 0;
+            break;
         }
 
         string defeated =
