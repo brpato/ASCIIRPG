@@ -11,6 +11,7 @@ add_executable(ASCIIRPG main.cpp
         Queue.h
         Enemies.h
         AttackGraph.h
+        Leaderboard.h
 )
 
 if(MINGW)
@@ -18,3 +19,7 @@ if(MINGW)
 endif()
 
 configure_file(art.txt art.txt COPYONLY)
+
+if(NOT EXISTS "${CMAKE_CURRENT_BINARY_DIR}/leaderboard.txt")
+    configure_file(leaderboard.txt leaderboard.txt COPYONLY)
+endif()

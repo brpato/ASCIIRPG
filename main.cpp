@@ -12,6 +12,7 @@
 #include "LinkedList.h"
 #include "Queue.h"
 #include "Enemies.h"
+#include "Leaderboard.h"
 
 using namespace std;
 
@@ -359,6 +360,8 @@ void transitionTo(
 }
 
 int main(){
+    BST board;
+    board.load();
     int totalScore = 0;
     cout << "Maximize terminal for a better experience!!\n"
             << "Enter name: ";
