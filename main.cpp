@@ -78,7 +78,6 @@ void displayBattleStats(
     const string &playerAct,
     const vector<string> &enemyActs
 ){
-
     cout << "---------------------------\n"
             << player->name << ": "
             << player->hp << "HP | ATK: "
@@ -263,7 +262,7 @@ bool fight(
     Entity &player,
     const vector<Entity *> &enemies,
     const EnemyAttackGraphs &attackGraphs,
-    int& totalScore
+    int &totalScore
 ){
     int healCharges = 3;
     int turns = 0;
@@ -483,7 +482,11 @@ int main(){
         }
     }
 
-    cout << totalScore;
+    this_thread::sleep_for(chrono::milliseconds(1500));
+    cout << "\033[2J\033[3J\033[1;1H";
+    board.insert(totalScore, player.name);
+    board.save();
+    board.displayLeaderboard();
 
     cout << "\nPress Enter to exit...\n";
 
