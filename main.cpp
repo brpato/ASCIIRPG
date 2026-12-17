@@ -27,7 +27,7 @@ EnemyAttackGraphs createEnemyAttackGraphs(){
     EnemyAttackGraphs graphs;
 
     // Chances are percentages and must total 100 for each enemy.
-    graphs["meimei"].addAttack({"Scratch",9}, 60);
+    graphs["meimei"].addAttack({"Paws at you",9}, 60);
     graphs["meimei"].addAttack({"Pounce",14,true}, 30);
     graphs["meimei"].addAttack({"Hiss!!",7}, 10);
 
@@ -40,7 +40,7 @@ EnemyAttackGraphs createEnemyAttackGraphs(){
     graphs["rabid"].addAttack({"GOES RABID!!",8}, 15);
 
     graphs["dom"].addAttack({"Throws PEZ",14}, 50);
-    graphs["dom"].addAttack({"Assings final project last min...",20,true}, 30);
+    graphs["dom"].addAttack({"Assigns final project last min...",20,true}, 30);
     graphs["dom"].addAttack({"POWER OF DATA STRUCTURES",10}, 20);
 
     graphs["darwin"].addAttack({"Panic slap",10}, 50);
@@ -444,10 +444,10 @@ int main(){
 
         if(!fight(player, encounter, enemyAttackGraphs, totalScore)){
             cout << "You lost :(\n";
-            cout << "\nPress Enter to exit...";
-
-            cin.ignore(10000, '\n');
-            cin.get();
+            //cout << "\nPress Enter to exit...";
+//
+            //cin.ignore(10000, '\n');
+            //cin.get();
 
             break;
         }
