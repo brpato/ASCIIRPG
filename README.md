@@ -1,3 +1,7 @@
+Group Members: 
+- Debora Velazquez
+- Bryan Huynh
+
 ASCIIRPG is a terminal based RPG written in C++20. The player fights several enemies, uses different combat actions, and eventually faces a final battle against Dom, Darwin, and Gumball!!!
 
 How to Play?
