@@ -372,7 +372,7 @@ int main(){
     Entity player = {
         name,
         100,
-        100
+        10
     };
 
     Entity dom = {
