@@ -31,7 +31,7 @@ Features Include:
 - Final boss battle
 - Multiple data structures implemented in C++
 
-Data Structures Implemented:
+Data Structures Implemented
 Entity structure - Stores the player or an enemy's name, maximum health, current health, attack power, and defending status. It also provides attack, defend, and heal functions.
 
 Vector - Stores enemies in an encounter, selected enemies, available actions, ASCII-art characters, and leaderboard results. Vectors allow these collections to grow dynamically.
