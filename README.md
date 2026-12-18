@@ -24,6 +24,7 @@ How to run?
   .\build\Debug\ASCIIRPG.exe
   *The game should be started from the project directory so it can locate art.txt and leaderboard.txt.
 
+- downloading the zip in releases might also work
 
 Features Include:
 - Turn based combat
